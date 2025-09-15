@@ -1,0 +1,162 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* EventSphere Design System - Modern event management platform
+All colors MUST be HSL for proper theming.
+*/
+
+@layer base {
+  :root {
+    /* Core Brand Colors */
+    --background: 0 0% 100%;
+    --foreground: 0 0% 9%;
+
+    /* Navy Blue Primary */
+    --primary: 218 100% 17%;          /* Navy blue #003366 */
+    --primary-foreground: 0 0% 100%;
+    --primary-hover: 218 100% 25%;    /* Lighter navy for hover */
+
+    /* Light Blue Accent */
+    --accent: 210 100% 70%;           /* Light blue accent */
+    --accent-foreground: 218 100% 17%;
+    --accent-light: 210 100% 85%;     /* Very light blue */
+
+    /* Card System */
+    --card: 0 0% 100%;
+    --card-foreground: 0 0% 9%;
+    --card-shadow: 218 100% 17% / 0.1;
+
+    /* Interactive Elements */
+    --secondary: 210 17% 95%;
+    --secondary-foreground: 0 0% 9%;
+    --muted: 210 17% 96%;
+    --muted-foreground: 0 0% 45%;
+
+    /* Navigation & Borders */
+    --nav-background: 218 100% 17%;
+    --nav-foreground: 0 0% 100%;
+    --border: 210 17% 90%;
+    --input: 210 17% 95%;
+    --ring: 210 100% 70%;
+
+    /* Status Colors */
+    --success: 142 76% 36%;
+    --success-foreground: 0 0% 100%;
+    --warning: 38 92% 50%;
+    --warning-foreground: 0 0% 9%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    /* Gradients */
+    --gradient-hero: linear-gradient(135deg, hsl(var(--primary)) 0%, hsl(var(--accent)) 100%);
+    --gradient-card: linear-gradient(145deg, hsl(var(--card)) 0%, hsl(var(--secondary)) 100%);
+    
+    /* Shadows */
+    --shadow-sm: 0 1px 2px 0 hsl(var(--card-shadow));
+    --shadow-md: 0 4px 6px -1px hsl(var(--card-shadow)), 0 2px 4px -1px hsl(var(--card-shadow));
+    --shadow-lg: 0 10px 15px -3px hsl(var(--card-shadow)), 0 4px 6px -2px hsl(var(--card-shadow));
+    --shadow-glow: 0 0 20px hsl(var(--accent) / 0.3);
+
+    --radius: 12px;
+    --radius-sm: 8px;
+    --radius-lg: 16px;
+
+    --sidebar-background: 0 0% 98%;
+
+    --sidebar-foreground: 240 5.3% 26.1%;
+
+    --sidebar-primary: 240 5.9% 10%;
+
+    --sidebar-primary-foreground: 0 0% 98%;
+
+    --sidebar-accent: 240 4.8% 95.9%;
+
+    --sidebar-accent-foreground: 240 5.9% 10%;
+
+    --sidebar-border: 220 13% 91%;
+
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  .dark {
+    /* Dark Mode - Black backgrounds with navy accents */
+    --background: 0 0% 4%;
+    --foreground: 0 0% 100%;
+
+    --primary: 210 100% 70%;          /* Light blue becomes primary in dark */
+    --primary-foreground: 0 0% 4%;
+    --primary-hover: 210 100% 60%;
+
+    /* --accent: 218 100% 25%;           Navy becomes accent in dark */
+    /* --accent-foreground: 0 0% 100%;
+    --accent-light: 218 100% 15%; */
+
+    --card: 0 0% 8%;
+    --card-foreground: 0 0% 100%;
+    --card-shadow: 0 0% 0% / 0.3;
+
+    --secondary: 0 0% 12%;
+    --secondary-foreground: 0 0% 100%;
+    --muted: 0 0% 15%;
+    --muted-foreground: 0 0% 65%;
+
+    --nav-background: 0 0% 4%;
+    --nav-foreground: 0 0% 100%;
+    --border: 0 0% 20%;
+    --input: 0 0% 15%;
+    --ring: 210 100% 70%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+  }
+}
+
+@layer components {
+  /* Hero Section Styles */
+  .hero-gradient {
+    background: var(--gradient-hero);
+  }
+  
+  .card-gradient {
+    background: var(--gradient-card);
+  }
+
+  /* Custom shadows */
+  .shadow-card {
+    box-shadow: var(--shadow-md);
+  }
+  
+  .shadow-glow {
+    box-shadow: var(--shadow-glow);
+  }
+
+  /* Event card animations */
+  .event-card {
+    @apply transition-all duration-300 hover:scale-105 hover:shadow-glow;
+  }
+
+  /* Navigation animations */
+  .nav-link {
+    @apply relative transition-colors duration-200;
+  }
+  
+  .nav-link::after {
+    @apply absolute bottom-0 left-0 h-0.5 w-0 bg-accent transition-all duration-300;
+    content: '';
+  }
+  
+  .nav-link:hover::after {
+    @apply w-full;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+  }
+}
